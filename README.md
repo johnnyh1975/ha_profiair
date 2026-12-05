@@ -140,7 +140,7 @@ Copy `custom_components/kwl_fraenkische` into your `config/custom_components/` d
 Go to **Settings → Devices & Services → Add Integration**, search for **KWL Fränkische Rohrwerke**.
 
 **Step 1 — IP address**
-Enter the local IP of your KWL (e.g. `10.10.4.1`). The integration probes automatically: HTTP first (touch), then REST (140/200 lite), then Modbus (flex/flat).
+Enter the local IP of your KWL (e.g. `192.0.2.10`). The integration probes automatically: HTTP first (touch), then REST (140/200 lite), then Modbus (flex/flat).
 
 ---
 

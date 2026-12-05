@@ -4,3 +4,8 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .venv/
+.env*
+*.pem
+*.key
+.DS_Store
+Thumbs.db
