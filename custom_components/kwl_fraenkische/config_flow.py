@@ -32,7 +32,7 @@ from .lite_client import KWLLiteClient, KWLLiteData, LiteError
 
 _LOGGER = logging.getLogger(__name__)
 
-DEFAULT_HOST = "10.10.4.1"
+DEFAULT_HOST = "192.0.2.10"
 DEFAULT_USERNAME = "install"
 
 

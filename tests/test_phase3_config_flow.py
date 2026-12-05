@@ -96,7 +96,7 @@ class TestTimeoutErrorHandling:
         from custom_components.kwl_fraenkische.config_flow import _fetch_device_info
 
         with patch("aiohttp.ClientSession.get", side_effect=TimeoutError()):
-            result = await _fetch_device_info("10.10.4.1")
+            result = await _fetch_device_info("192.0.2.10")
 
         assert result == "cannot_connect"
 

@@ -337,7 +337,7 @@ SAMPLE_XML = """<response>
   <grundst>Stufe 1 </grundst>
   <nachlauf>5</nachlauf>
   <config_mac>00:04:A3:76:23:66</config_mac>
-  <config_ip>10.10.4.1</config_ip>
+  <config_ip>192.0.2.10</config_ip>
   <DiIn1>Aus</DiIn1><DiIn2>Aus</DiIn2><DiIn3>Ein</DiIn3>
   <PassivHE> 16.0</PassivHE><PassivHA> 18.0</PassivHA>
   <sensor0>Aus</sensor0>
@@ -379,7 +379,7 @@ MINIMAL_XML = """<response>
   <rest_time>45</rest_time>
   <SprachWahl>lang1</SprachWahl>
   <config_mac>00:04:A3:76:23:66</config_mac>
-  <config_ip>10.10.4.1</config_ip>
+  <config_ip>192.0.2.10</config_ip>
   <DiIn1>Aus</DiIn1><DiIn2>Aus</DiIn2><DiIn3>Ein</DiIn3>
   <PassivHE> 16.0</PassivHE><PassivHA> 18.0</PassivHA>
   <sensor0>Aus</sensor0>
