@@ -69,10 +69,10 @@ jobs:
       # version-string check, before any packaging work. Same full-suite
       # invocation as validate.yml's test job, deliberately: the PR gate and
       # the release gate should never silently test different things.
-      - name: Set up Python 3.12
+      - name: Set up Python 3.14
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version: "3.14"
           # No pip cache in the release job: a poisoned cache entry would end up
           # in a published, attested artifact (zizmor: cache-poisoning). The
           # install is a few seconds slower; the release is not time-critical.

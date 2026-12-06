@@ -16,6 +16,13 @@ Nach dem Vorbild der gehärteten Roomba+-CI:
 - CodeQL prüft zusätzlich die Workflow-Dateien (`actions`); Dependabot wartet 7 Tage auf neue Versionen; `ruff` ist gepinnt.
 - Neu: `SECURITY.md` (private Meldung, was die Integration ansprechen darf), Issue-Formulare ohne leere Issues, `scripts/check_private_data.py` als CI-Job (prüft nur neu hinzugefügte Zeilen auf private IPs, MACs, E-Mail-Adressen und Tokens).
 - 28 Guard-Tests (`tests/test_phase17_ci_hardening.py`).
+
+### CI: Python 3.14 und aktuelles Home Assistant
+
+- Alle Workflows laufen auf Python 3.14, die Tests gegen `homeassistant==2026.12.0` mit dem dazu passenden `aiohttp==3.14.5` (vorher Python 3.12 und HA 2025.1.4, 15 Monate alt). `hacs.json` verlangt HA 2026.3.0, das Python 3.14.2 braucht; getestet wurde das bisher nicht.
+- Beseitigt die 25 Dependabot-Alerts, die alle nur `requirements-test-frozen.txt` betrafen (Testumgebung, nicht das ausgelieferte Paket).
+- Dependabot bumpt `homeassistant` und `aiohttp` gemeinsam in einer Gruppe, weil HA aiohttp exakt pinnt.
+- Kein Laufzeit-Code geändert; alle Tests laufen unverändert durch.
 - Beispiel- und Standardadresse im Einrichtungsdialog, README und Tests ist jetzt `192.0.2.10` (Dokumentationsbereich, RFC 5737) statt einer echten Heimnetz-Adresse.
 - Geprüft: actionlint sauber, zizmor ohne Funde über „informational“.
 
