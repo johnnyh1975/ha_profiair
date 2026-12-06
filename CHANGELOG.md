@@ -5,6 +5,20 @@ Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.0.0
 
 ---
 
+## [Unreleased]
+
+### CI-Härtung (kein Laufzeit-Code, keine neue Version nötig)
+
+Nach dem Vorbild der gehärteten Roomba+-CI:
+
+- Alle Actions auf Commit-SHAs gepinnt (Versionskommentar daneben), `permissions: contents: read` in jedem Workflow, Schreibrechte nur im Release-Job; `persist-credentials: false` bei allen Checkouts.
+- Release: Tag nur über `env:` und per Regex als Version geprüft, bevor er benutzt wird; signierte Build-Provenance für beide ZIPs (`gh attestation verify ha-profiair.zip -R johnnyh1975/ha_profiair`); kein pip-Cache im Release-Job; Release wird auf dem ausgecheckten Commit erzeugt.
+- CodeQL prüft zusätzlich die Workflow-Dateien (`actions`); Dependabot wartet 7 Tage auf neue Versionen; `ruff` ist gepinnt.
+- Neu: `SECURITY.md` (private Meldung, was die Integration ansprechen darf), Issue-Formulare ohne leere Issues, `scripts/check_private_data.py` als CI-Job (prüft nur neu hinzugefügte Zeilen auf private IPs, MACs, E-Mail-Adressen und Tokens).
+- 28 Guard-Tests (`tests/test_phase17_ci_hardening.py`).
+- Beispiel- und Standardadresse im Einrichtungsdialog, README und Tests ist jetzt `192.0.2.10` (Dokumentationsbereich, RFC 5737) statt einer echten Heimnetz-Adresse.
+- Geprüft: actionlint sauber, zizmor ohne Funde über „informational“.
+
 ## [2.2.1] – 2026-11
 
 Reaktion auf das HACS-Default-Review (frenck).

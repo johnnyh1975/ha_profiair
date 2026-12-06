@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'custom_compone
 
 VALID_XML = """<response>
   <config_mac>00:04:A3:76:23:66</config_mac>
-  <config_ip>10.10.4.1</config_ip>
+  <config_ip>192.0.2.10</config_ip>
   <stufe1>1</stufe1><stufe2>0</stufe2><stufe3>0</stufe3><stufe4>0</stufe4>
 </response>"""
 
@@ -35,7 +35,7 @@ class TestFetchDeviceInfo:
 
         with patch('kwl_fraenkische.config_flow.aiohttp.ClientSession',
                    return_value=mock_session):
-            result = await _fetch_device_info("10.10.4.1")
+            result = await _fetch_device_info("192.0.2.10")
 
         assert isinstance(result, dict)
         assert result["mac"] == "00:04:A3:76:23:66"
@@ -52,7 +52,7 @@ class TestFetchDeviceInfo:
 
         with patch('kwl_fraenkische.config_flow.aiohttp.ClientSession',
                    return_value=mock_session):
-            result = await _fetch_device_info("10.10.4.1")
+            result = await _fetch_device_info("192.0.2.10")
 
         assert result == "cannot_connect"
 
@@ -74,7 +74,7 @@ class TestFetchDeviceInfo:
 
         with patch('kwl_fraenkische.config_flow.aiohttp.ClientSession',
                    return_value=mock_session):
-            result = await _fetch_device_info("10.10.4.1")
+            result = await _fetch_device_info("192.0.2.10")
 
         assert result == "invalid_response"
 
@@ -97,7 +97,7 @@ class TestFetchDeviceInfo:
 
         with patch('kwl_fraenkische.config_flow.aiohttp.ClientSession',
                    return_value=mock_session):
-            result = await _fetch_device_info("10.10.4.1")
+            result = await _fetch_device_info("192.0.2.10")
 
         assert result == "invalid_response"
 
@@ -117,7 +117,7 @@ class TestFetchDeviceInfo:
 
         with patch('kwl_fraenkische.config_flow.aiohttp.ClientSession',
                    return_value=mock_session):
-            result = await _fetch_device_info("10.10.4.1")
+            result = await _fetch_device_info("192.0.2.10")
 
         assert result == "cannot_connect"
 
@@ -141,7 +141,7 @@ class TestAuthTest:
 
         with patch('kwl_fraenkische.config_flow.aiohttp.ClientSession',
                    return_value=mock_session):
-            result = await _test_auth("10.10.4.1", "install", "konfig12")
+            result = await _test_auth("192.0.2.10", "install", "konfig12")
 
         assert result is None
 
@@ -161,7 +161,7 @@ class TestAuthTest:
 
         with patch('kwl_fraenkische.config_flow.aiohttp.ClientSession',
                    return_value=mock_session):
-            result = await _test_auth("10.10.4.1", "install", "falsch")
+            result = await _test_auth("192.0.2.10", "install", "falsch")
 
         assert result == "invalid_auth"
 
@@ -177,7 +177,7 @@ class TestAuthTest:
 
         with patch('kwl_fraenkische.config_flow.aiohttp.ClientSession',
                    return_value=mock_session):
-            result = await _test_auth("10.10.4.1", "install", "konfig12")
+            result = await _test_auth("192.0.2.10", "install", "konfig12")
 
         assert result == "cannot_connect"
 
@@ -194,7 +194,7 @@ class TestReconfigureDataPreservation:
         )
         # Simuliere bestehende entry.data mit Watt-Werten
         existing_data = {
-            "host": "10.10.4.1",
+            "host": "192.0.2.10",
             "mac": "00:04:A3:76:23:66",
             "username": "install",
             "password": "konfig12",
@@ -206,7 +206,7 @@ class TestReconfigureDataPreservation:
         # Nach reconfigure: neue data = {**existing_data, neuer Host, ...}
         new_data = {
             **existing_data,
-            "host": "10.10.4.2",  # neue IP
+            "host": "192.0.2.11",  # neue IP
             "mac": "00:04:A3:76:23:66",
             "username": "install",
             "password": "neues_passwort",
