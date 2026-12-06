@@ -19,6 +19,12 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
+    # homeassistant is pinned to 2025.1.4, the last release that installs on
+    # the Python 3.12 the CI runs on (2025.2+ needs 3.13, 2026.3+ needs 3.14.2).
+    # Every bump PR would fail to resolve, so version updates for it are off
+    # until the CI moves to a newer Python — then remove this block.
+    ignore:
+      - dependency-name: "homeassistant"
 
   # The workflow files themselves (actions/checkout, actions/setup-python,
   # hacs/action, home-assistant/actions, softprops/action-gh-release,
