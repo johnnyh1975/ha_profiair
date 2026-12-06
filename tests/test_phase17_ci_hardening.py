@@ -133,10 +133,12 @@ class TestRepositoryFiles:
         for entry in cfg["updates"]:
             assert entry["cooldown"]["default-days"] == 7
 
-    def test_homeassistant_version_bumps_are_ignored_until_ci_moves_on(self):
+    def test_homeassistant_and_aiohttp_are_bumped_together(self):
         cfg = yaml.safe_load((_ROOT / ".github" / "dependabot.yml").read_text(encoding="utf-8"))
         pip = next(e for e in cfg["updates"] if e["package-ecosystem"] == "pip")
-        assert {"dependency-name": "homeassistant"} in pip["ignore"]
+        assert "ignore" not in pip
+        patterns = pip["groups"]["home-assistant"]["patterns"]
+        assert set(patterns) == {"homeassistant", "aiohttp"}
 
     def test_security_policy_points_to_private_reporting(self):
         text = (_ROOT / "SECURITY.md").read_text(encoding="utf-8")
