@@ -65,25 +65,30 @@ correctly helps a lot.
 
 ## Installation
 
-**Home Assistant 2026.11 and newer (Marketplace)**
+Requires **Home Assistant 2026.3** or newer and the unit reachable on your
+network at a fixed address (flex/flat: Modbus TCP port 502).
 
-1. Open Settings → **Marketplace** and search for **profi-air**.
-2. If it does not show up in the catalog, choose **Add from link** and enter
-   `johnnyh1975/ha_profiair`.
-3. Open it → **Install**, then restart Home Assistant if it asks you to.
+### Marketplace — Home Assistant 2026.11 and later
 
-**Home Assistant 2026.3 to 2026.10 (HACS)**
+[![Open your Home Assistant instance and show profi-air in the Marketplace (HACS before Home Assistant 2026.11).](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=johnnyh1975&repository=ha_profiair&category=integration)
 
-1. In [HACS](https://hacs.xyz/), search for **profi-air (Fränkische
-   Rohrwerke)** and download it. The repository is part of the HACS default
-   list, so no custom repository is needed.
-2. Restart Home Assistant.
+1. Settings → **Marketplace** → search for **profi-air**.
+2. Install it, then restart Home Assistant if it asks you to.
 
-**Manual:** copy `custom_components/kwl_fraenkische` into your
-`config/custom_components/` folder and restart.
+profi-air is in the catalog every Marketplace user sees, so there is no
+repository to add and no GitHub account to connect. If you installed it from
+HACS before updating Home Assistant, it moved to the Marketplace by itself and
+keeps getting updates.
 
-Needs Home Assistant 2026.3 or newer and the unit reachable on your network at
-a fixed address (flex/flat: Modbus TCP port 502).
+### HACS — Home Assistant before 2026.11
+
+1. HACS → search for **profi-air**.
+2. Download the newest release, then restart Home Assistant.
+
+### Manual
+
+Copy `custom_components/kwl_fraenkische/` into the `custom_components` folder
+of your configuration and restart Home Assistant.
 
 ## Get started
 
