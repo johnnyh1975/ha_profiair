@@ -1,11 +1,13 @@
 # profi-air (Fränkische Rohrwerke) for Home Assistant
 
-[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
-[![HA Version](https://img.shields.io/badge/Home%20Assistant-2026.3%2B-blue.svg)](https://www.home-assistant.io/)
-[![IoT Class](https://img.shields.io/badge/IoT%20Class-Local%20Polling-green.svg)](https://www.home-assistant.io/blog/2016/02/12/classifying-the-internet-of-things/)
+[![Marketplace](https://img.shields.io/badge/Marketplace%20%2F%20HACS-Default-blue.svg)](https://github.com/hacs/default)
+[![Version](https://img.shields.io/badge/Version-2.2.1-brightgreen.svg)](https://github.com/johnnyh1975/ha_profiair/releases)
+[![HA Version](https://img.shields.io/badge/HA-2026.3%2B-blue.svg)](https://www.home-assistant.io/)
+[![Quality Scale](https://img.shields.io/badge/Quality%20Scale-Platinum-blueviolet.svg)](https://www.home-assistant.io/docs/quality_scale/)
+[![Local Polling](https://img.shields.io/badge/IoT%20Class-Local%20Polling-green.svg)](https://www.home-assistant.io/blog/2016/02/12/classifying-the-internet-of-things/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Validate](https://github.com/johnnyh1975/ha_profiair/actions/workflows/validate.yml/badge.svg)](https://github.com/johnnyh1975/ha_profiair/actions/workflows/validate.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-2.2.1-blue.svg)](CHANGELOG.md)
+[![Downloads](https://img.shields.io/github/downloads/johnnyh1975/ha_profiair/total?label=downloads)](https://github.com/johnnyh1975/ha_profiair/releases)
 
 **Your profi-air ventilation unit in Home Assistant, locally.** Temperatures,
 fan levels, bypass, filter and alarms for the touch, flex and flat models over
