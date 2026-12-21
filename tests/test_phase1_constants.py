@@ -398,7 +398,7 @@ class TestManifest:
 
     def test_version_is_2_2_1(self):
         m = self._load()
-        assert m["version"] == "2.2.1"
+        assert m["version"] == "2.2.2"
 
     def test_pymodbus_in_requirements(self):
         m = self._load()

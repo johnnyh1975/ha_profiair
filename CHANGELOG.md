@@ -7,7 +7,11 @@ Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.0.0
 
 ## [Unreleased]
 
-### Dokumentation: README als Einstiegsseite (kein Laufzeit-Code, keine neue Version nötig)
+## [2.2.2] – 2026-12
+
+Kein Laufzeit-Code geändert: Dokumentation, Screenshots, `disclosure.yaml` und CI. Der Versionssprung bringt README und Screenshots nach HACS und in den Marketplace.
+
+### Dokumentation: README als Einstiegsseite
 
 Nach dem Vorbild der Denon-AVR-Plus-README:
 
@@ -23,13 +27,13 @@ Nach dem Vorbild der Denon-AVR-Plus-README:
 
 - `init` und `analyze` von `github/codeql-action` stehen beide auf v4.39.6. Dependabot hatte beide einzeln vorgeschlagen (#53, #54); jeder Einzel-PR schlug fehl, weil alle Schritte dieselbe Version brauchen. Neue Dependabot-Gruppe `codeql-action` und zwei Guard-Tests (gleiche Version in allen Schritten, Gruppe vorhanden).
 
-### Neu: disclosure.yaml (kein Laufzeit-Code, keine neue Version nötig)
+### Neu: disclosure.yaml
 
 - `disclosure.yaml` im Format von ha-barkley (<https://ha-barkley.github.io/disclosure/>) sagt, womit sich die Integration verbindet: pro Protokoll HTTP Port 80 (touch, lite) und Modbus TCP 502 (flex/flat), jeweils nur zum eingerichteten Gerät im Heimnetz und unverschlüsselt; Schreibzugriffe nur auf Bedienung; Geräteuhr nur per Option (standardmäßig aus); Installateur-Login (HTTP Basic im Klartext); keine Cloud, keine Telemetrie, keine Downloads zur Laufzeit.
 - Das Schema liegt als `.github/disclosure.schema.json` im Repo (Kopie aus ha_denonavr_plus, SHA-256 geprüft), dazu `scripts/check_disclosure.py` und ein CI-Schritt im Lint-Job.
 - 9 Guard-Tests (`tests/test_phase20_disclosure.py`): Schema-Kopie unverändert, Datei schemakonform, Ports und Verschlüsselung passen zum Code, keine festen Hosts, Uhr-Sync als Option.
 
-### CI-Härtung (kein Laufzeit-Code, keine neue Version nötig)
+### CI-Härtung
 
 Nach dem Vorbild der gehärteten Roomba+-CI:
 
