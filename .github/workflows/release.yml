@@ -35,6 +35,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Full history: the next step needs origin/main to compare against.
+          fetch-depth: 0
 
       # The tag reaches the shell only through `env:` (never interpolated into
       # the script) and must look like a version before anything else runs. The
@@ -53,6 +55,15 @@ jobs:
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "Tag: ${TAG} -> Version: ${VERSION}"
+
+      # A release must be built from code that is on main. Without this a tag
+      # (or a manual run) on a side branch would publish unreviewed code.
+      - name: Refuse a tag that isn't on main
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
+            || { echo "::error::$TAG is not on main"; exit 1; }
 
       - name: Validate manifest.json version matches tag
         run: |

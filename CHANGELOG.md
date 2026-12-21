@@ -27,7 +27,8 @@ Nach dem Vorbild der gehärteten Roomba+-CI:
 - Release: Tag nur über `env:` und per Regex als Version geprüft, bevor er benutzt wird; signierte Build-Provenance für beide ZIPs (`gh attestation verify ha-profiair.zip -R johnnyh1975/ha_profiair`); kein pip-Cache im Release-Job; Release wird auf dem ausgecheckten Commit erzeugt.
 - CodeQL prüft zusätzlich die Workflow-Dateien (`actions`); Dependabot wartet 7 Tage auf neue Versionen; `ruff` ist gepinnt.
 - Neu: `SECURITY.md` (private Meldung, was die Integration ansprechen darf), Issue-Formulare ohne leere Issues, `scripts/check_private_data.py` als CI-Job (prüft nur neu hinzugefügte Zeilen auf private IPs, MACs, E-Mail-Adressen und Tokens).
-- 28 Guard-Tests (`tests/test_phase17_ci_hardening.py`).
+- Release-Workflow: Ein Release wird verweigert, wenn der Commit nicht auf `main` liegt (`git merge-base --is-ancestor "$GITHUB_SHA" origin/main`, Checkout mit `fetch-depth: 0`); ein Tag auf einem Seitenzweig kann so keinen ungeprüften Code veröffentlichen.
+- 30 Guard-Tests (`tests/test_phase17_ci_hardening.py`).
 
 ### CI: Python 3.14 und aktuelles Home Assistant
 
