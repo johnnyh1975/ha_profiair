@@ -125,6 +125,20 @@ class TestRelease:
         )
         assert gh["with"]["target_commitish"] == "${{ github.sha }}"
 
+    def test_release_refuses_a_commit_that_is_not_on_main(self):
+        steps = self._wf()["jobs"]["package-and-release"]["steps"]
+        checkout = next(s for s in steps if str(s.get("uses", "")).startswith("actions/checkout@"))
+        assert checkout["with"]["fetch-depth"] == 0
+        derive = next(s for s in steps if s.get("id") == "version")
+        guard = next(s for s in steps if "is not on main" in str(s.get("run", "")))
+        assert "merge-base --is-ancestor" in guard["run"]
+        assert "origin/main" in guard["run"]
+        # Das Tag kommt nur ueber env, nie direkt ins Skript.
+        assert guard["env"]["TAG"] == "${{ steps.version.outputs.tag }}"
+        assert "${{" not in guard["run"]
+        # Direkt nach der Tag-Pruefung, vor Manifest-Check, Tests und Packaging.
+        assert steps.index(guard) == steps.index(derive) + 1
+
 
 class TestRepositoryFiles:
     def test_dependabot_waits_a_week_for_new_releases(self):
