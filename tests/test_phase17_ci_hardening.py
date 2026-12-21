@@ -139,6 +139,16 @@ class TestRelease:
         # Direkt nach der Tag-Pruefung, vor Manifest-Check, Tests und Packaging.
         assert steps.index(guard) == steps.index(derive) + 1
 
+    def test_all_codeql_action_steps_use_the_same_version(self):
+        text = (_WF / "codeql.yml").read_text(encoding="utf-8")
+        refs = set(re.findall(r"github/codeql-action/[a-z-]+@([0-9a-f]{40}) # (v[\d.]+)", text))
+        assert len(refs) == 1, refs
+
+    def test_dependabot_bumps_codeql_action_steps_together(self):
+        cfg = yaml.safe_load((_ROOT / ".github" / "dependabot.yml").read_text(encoding="utf-8"))
+        gha = next(u for u in cfg["updates"] if u["package-ecosystem"] == "github-actions")
+        assert "github/codeql-action/*" in gha["groups"]["codeql-action"]["patterns"]
+
 
 class TestRepositoryFiles:
     def test_dependabot_waits_a_week_for_new_releases(self):
