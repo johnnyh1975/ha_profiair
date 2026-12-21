@@ -1,0 +1,81 @@
+# Format: https://ha-barkley.github.io/disclosure/
+# Every connection goes to the ventilation unit set up in the config flow, on
+# the home network, and nothing else: no cloud, no account, no third party.
+# All of them are unencrypted. The code is in coordinator.py (touch, HTTP),
+# flex_coordinator.py (flex and flat, Modbus TCP) and lite_client.py (lite,
+# REST/JSON); the clock write is off by default (Configure → Set device clock
+# from Home Assistant).
+version: 1
+connections:
+  - destination_set_by: setup
+    source: home_assistant
+    port: 80
+    purpose: Touch units, HTTP. Polls status.xml for all readings, and at start-up checks whether the pages install/install.htm, time.htm and wopla.htm exist, to decide which entities to create.
+    run_by: user
+    network: home
+    encrypted: never
+    when: always
+    sends: []
+  - destination_set_by: setup
+    source: home_assistant
+    port: 80
+    purpose: Touch units, HTTP. Changes settings on the unit when you use a control - fan level (stufe.cgi), bypass mode and thresholds, party timer (setup.htm), and the filter and sensor buttons (filter.cgi, sensor.cgi). These pages of the unit need no login, so any device on the network could send the same requests.
+    run_by: user
+    network: home
+    encrypted: never
+    when: user_action
+    condition: You change a control entity, press a button, or confirm the filter repair.
+    sends: []
+  - destination_set_by: setup
+    source: home_assistant
+    port: 80
+    purpose: Touch units, HTTP. Writes the Home Assistant date and time to the unit (time.htm), at start-up and every 24 hours.
+    run_by: user
+    network: home
+    encrypted: never
+    when: setting
+    setting: Configure → Set device clock from Home Assistant
+    on_by_default: false
+    sends: []
+  - destination_set_by: setup
+    source: home_assistant
+    port: 80
+    purpose: Touch units, HTTP. Logs in to the installer area (install/install.htm) with HTTP Basic authentication, to check the login at setup and to write installer settings such as house type and preheater mode.
+    note: The user name and password travel unencrypted. Without them the installer area is not contacted.
+    run_by: user
+    network: home
+    encrypted: never
+    when: setting
+    setting: Installer login entered during setup
+    on_by_default: false
+    sends: [credentials]
+  - destination_set_by: setup
+    source: home_assistant
+    port: 502
+    purpose: Flex and flat units, Modbus TCP, which has no authentication. Reads the registers for all readings and writes fan level, operating mode, filter interval, filter reset and alarm reset, and the clock when that option is on.
+    run_by: user
+    network: home
+    encrypted: never
+    when: always
+    sends: []
+  - destination_set_by: setup
+    source: home_assistant
+    port: 80
+    purpose: Lite units, REST/JSON under /api/v/1/. Reads the status and writes power on/off, setpoint, season mode, key lock and function. No login. The calls that write the unit's network or RS-485 settings are not implemented.
+    run_by: user
+    network: home
+    encrypted: never
+    when: always
+    sends: []
+credentials:
+  - what: The installer login of a touch unit (user name and password), optional.
+    asked_in: config_flow
+    stored_in: config_entry
+    sent_to: [setup_address]
+    note: Sent only to the unit, as HTTP Basic authentication over plain HTTP.
+pages: []
+login_tokens: []
+home_assistant_access: []
+telemetry: []
+compiled_code: []
+runtime_downloads: []
