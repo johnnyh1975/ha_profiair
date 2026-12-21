@@ -19,6 +19,10 @@ Nach dem Vorbild der Denon-AVR-Plus-README:
 - Korrigiert, weil beim Screenshot gegen echtes Home Assistant aufgefallen: Die Doku nannte `fan.profi_air_400_fan` (real: `fan.profi_air_400`) sowie veraltete IDs für Bypass-Schwellen, Kalibrierung, Party-Timer und Buttons (real: `…_bypass_threshold_aul/abl`, `…_korrektur_*`, `…_party_timer`, `…_filter_reset`, `…_analytics_reset`). Nur touch gegen echte Registry geprüft; flex/flat- und lite-IDs sind unverändert.
 - 10 Guard-Tests (`tests/test_phase19_docs_structure.py`): README-Länge, alle relativen Links und Anker, Bilder vorhanden, Review-Zusagen (kein echter Nur-Lesen-Modus, Uhr-Sync standardmäßig aus) bleiben dokumentiert, keine veralteten Entity-IDs.
 
+### CI: CodeQL-Action 4.39.6 gemeinsam, Dependabot gruppiert sie
+
+- `init` und `analyze` von `github/codeql-action` stehen beide auf v4.39.6. Dependabot hatte beide einzeln vorgeschlagen (#53, #54); jeder Einzel-PR schlug fehl, weil alle Schritte dieselbe Version brauchen. Neue Dependabot-Gruppe `codeql-action` und zwei Guard-Tests (gleiche Version in allen Schritten, Gruppe vorhanden).
+
 ### Neu: disclosure.yaml (kein Laufzeit-Code, keine neue Version nötig)
 
 - `disclosure.yaml` im Format von ha-barkley (<https://ha-barkley.github.io/disclosure/>) sagt, womit sich die Integration verbindet: pro Protokoll HTTP Port 80 (touch, lite) und Modbus TCP 502 (flex/flat), jeweils nur zum eingerichteten Gerät im Heimnetz und unverschlüsselt; Schreibzugriffe nur auf Bedienung; Geräteuhr nur per Option (standardmäßig aus); Installateur-Login (HTTP Basic im Klartext); keine Cloud, keine Telemetrie, keine Downloads zur Laufzeit.

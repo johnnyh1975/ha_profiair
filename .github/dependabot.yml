@@ -39,3 +39,9 @@ updates:
     # malicious one to be found and pulled first.
     cooldown:
       default-days: 7
+    # All github/codeql-action steps must run the same version, or the
+    # analysis fails at the end. Bumping them one by one cannot work.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action/*"
